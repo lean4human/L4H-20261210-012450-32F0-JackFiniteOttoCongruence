@@ -24,6 +24,30 @@
           "value": "Jack 的例 6.1 给出了一个无限半群，其奥托共轭是同余，但所得商半群不满足消去律。第 9.4 题追问这种现象能否在有限阶出现。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty carrier satisfies both universal cancellation laws. A singleton semigroup or a nonempty semigroup with an absorbing zero has a one-element Otto quotient.",
+        "correspondence": {
+          "conclusion": "At least one of the two universally quantified cancellation laws fails in the quotient.",
+          "correspondence": "Equality of Otto classes is the Otto relation on representatives. Under compatibility, the representative implications are exactly the quotient cancellation laws.",
+          "definitions": "The two witness equations come from the display in section 2. The four-variable compatibility law comes from the start of section 6.",
+          "hypotheses": "The witness is a finite associative semigroup with Otto conjugacy compatible with multiplication in both arguments.",
+          "reviewer": "site-review-HzjSXwQmar0Fp96D4u_0ivbipp45_gimXMZOJ8O0g60",
+          "scope": "The target covers the finite question in Jack’s arXiv v1. Example 6.1 gives the infinite context. The pinned TrureTuring declaration supplies the finite negative answer.",
+          "source_statement": "Jack’s Problem 9.4 asks whether a finite semigroup can have Otto conjugacy as a congruence and a noncancellative quotient."
+        },
+        "dependencies": "The target imports Mathlib and defines the predicates directly. The downstream disproof uses the separately pinned TrureTuring declaration.",
+        "domains": "The carrier is any finite type with an associative multiplication up to transport of structure. All arguments and witnesses belong to that carrier.",
+        "evidence": {
+          "audit_sha256": "bbc2f5f759eb8d1140ad7de8fded28938351bbb4efdc9034f8053b2858db1af0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "512c3e48ef07f70f3330148ba7ed92ce6a8ad84e9cb76454304cf28a79a09e43"
+        },
+        "nonvacuity": "The finite and compatibility hypotheses hold for a singleton semigroup. Existence of a cancellation failure is a further mathematical requirement.",
+        "preparer": "site-publication-eb4ad0694b9520073d56c5df8a958a931fd08f43",
+        "reviewer": "site-review-HzjSXwQmar0Fp96D4u_0ivbipp45_gimXMZOJ8O0g60",
+        "source_sha256": "f8b12110708bedbe328718c21bd259399b89c254c1b1928dc9b8faaf8d0bdc09",
+        "target_digest": "a06f50fe84d0e6d6a8a1d38e9f21d3250bf160687308385fd0571e09cd1ffba5"
+      },
       "source": {
         "authors": [
           "Trevor Jack"
@@ -34,7 +58,7 @@
         "revision": "eb4ad0694b9520073d56c5df8a958a931fd08f43",
         "sha256": "f8b12110708bedbe328718c21bd259399b89c254c1b1928dc9b8faaf8d0bdc09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a06f50fe84d0e6d6a8a1d38e9f21d3250bf160687308385fd0571e09cd1ffba5"
     }
   }
