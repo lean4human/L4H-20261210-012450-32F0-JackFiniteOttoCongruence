@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On the empty carrier both cancellation laws are universally true, which precludes an empty witness.",
+      "clause": "finite-semigroup",
+      "conclusion": "The target requires a finite semigroup as a witness before it asks for the quotient properties.",
+      "definitions": "Semigroup S supplies associative multiplication, and Finite S expresses finiteness of the carrier.",
+      "dependencies": "The carrier is expressed using Mathlib’s Semigroup and Finite classes. Finite carriers can be transported to a small type.",
+      "hypotheses": "The selected multiplication and finiteness apply to the same S used in both quotient conditions.",
+      "nonvacuity": "A singleton semigroup realizes the finite domain and the compatibility condition.",
+      "quantifiers": "The existential binds a carrier S and an associative multiplication on that same carrier.",
+      "scope_and_credit": "The finite restriction is Jack’s Problem 9.4 on page 14. His infinite Example 6.1 concerns the earlier unrestricted question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For any diagonal pair, choosing the shared element for both witnesses satisfies both equations.",
+      "clause": "otto-witnesses",
+      "conclusion": "The relation holds exactly when the two witnesses jointly satisfy the two equations.",
+      "definitions": "Otto conjugacy means a times g equals g times b and b times h equals h times a for those witnesses.",
+      "dependencies": "The definition uses multiplication, equality, existential quantification and conjunction.",
+      "hypotheses": "The equations use the chosen semigroup multiplication. Both witnesses range over S itself.",
+      "nonvacuity": "Diagonal pairs give instances in every nonempty semigroup. An absorbing zero also witnesses every pair when present.",
+      "quantifiers": "For a given pair a and b of elements of S, the predicate asserts existence of g and h in that same carrier.",
+      "scope_and_credit": "Jack’s displayed definition in section 2, page 2 attributes the relation to F. Otto in reference [13].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexivity allows one pair to be diagonal, recovering the compatibility condition in each factor individually.",
+      "clause": "multiplication-congruence",
+      "conclusion": "The resulting compatibility makes multiplication of classes independent of both representatives.",
+      "definitions": "The two premises relate a to b and c to d, while the conclusion relates a times c to b times d.",
+      "dependencies": "The quotient interpretation uses equivalence of the Otto relation and multiplication compatibility. Lean states compatibility on S.",
+      "hypotheses": "Both input pairs are assumed Otto-conjugate. Section 2 states that Otto conjugacy is an equivalence relation.",
+      "nonvacuity": "The singleton semigroup satisfies compatibility, illustrating that this hypothesis is realizable at finite order.",
+      "quantifiers": "The multiplication compatibility law quantifies universally over a, b, c and d in S.",
+      "scope_and_credit": "Jack gives the four-variable law at the start of section 6 on page 9 and requires it in Problem 9.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The law allows all triples, including repeated representatives, and is vacuously true on an empty carrier.",
+      "clause": "left-cancellation",
+      "conclusion": "The conclusion Otto b c means equality of the two remaining quotient classes.",
+      "definitions": "Under the congruence, Otto (a * b) (a * c) expresses equality of products with the same left class.",
+      "dependencies": "This implication uses multiplication and the Otto relation. The congruence makes it a law on quotient classes.",
+      "hypotheses": "The implication assumes Otto-conjugacy of the products, interpreted as quotient equality by compatibility.",
+      "nonvacuity": "When b and c coincide, reflexivity realizes the premise in every nonempty carrier.",
+      "quantifiers": "The left cancellation law is universal in a, b and c, with the same a on the left of both products.",
+      "scope_and_credit": "Left cancellation is one of the two laws tested by the noncancellativity condition in Problem 9.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The law includes repeated representatives, and an empty carrier has no triple that can violate it.",
+      "clause": "right-cancellation",
+      "conclusion": "The conclusion Otto b c means the two remaining classes coincide after cancelling the common right factor.",
+      "definitions": "Under the congruence, Otto (b * a) (c * a) expresses equality of products with the same right class.",
+      "dependencies": "The implication uses the Otto relation on S and the quotient interpretation provided by multiplication compatibility.",
+      "hypotheses": "The implication assumes Otto-conjugacy of the two products formed in the selected semigroup.",
+      "nonvacuity": "Taking b equal to c in a nonempty carrier gives a reflexive instance of the premise and conclusion.",
+      "quantifiers": "The right cancellation law is universal in a, b and c, with the same a on the right of both products.",
+      "scope_and_credit": "Jack’s infinite Example 6.1 demonstrates failure of right cancellation. The finite target includes the right law alongside the left law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty carrier satisfies both cancellation laws and Example 6.1 is infinite. Each is excluded as a witness by its respective condition.",
+      "clause": "existence-with-failure",
+      "conclusion": "The target asserts existence of a finite semigroup with an Otto congruence and a noncancellative quotient.",
+      "definitions": "QuotientCancellative conjoins left and right cancellation. In ordinary classical mathematics its negation means failure of at least one law.",
+      "dependencies": "The frozen definitions use Mathlib. The separate pinned TrureTuring theorem is used in the downstream disproof.",
+      "hypotheses": "The witness must have associative multiplication, finite carrier and multiplication-compatible Otto conjugacy.",
+      "nonvacuity": "Finite compatible instances exist, including a singleton. A witness would also have to violate one of the two cancellation laws.",
+      "quantifiers": "One existential selects a finite semigroup on which compatibility and the negation of the two-sided cancellation property are imposed.",
+      "scope_and_credit": "Jack poses the finite existence question in arXiv:2411.16284v1. The pinned TrureTuring result gives the formal negative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "512c3e48ef07f70f3330148ba7ed92ce6a8ad84e9cb76454304cf28a79a09e43",
+  "repository": "lean4human/L4H-20261210-012450-32F0-JackFiniteOttoCongruence",
+  "reviewer_operation": "site-review-HzjSXwQmar0Fp96D4u_0ivbipp45_gimXMZOJ8O0g60",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored obligations cover the finite existential, the two witnesses in Jack’s displayed definition, the multiplication compatibility law, the two representative cancellation laws and the failure of their conjunction. Each quotient class has a representative and equality of classes is precisely the congruence relation. The target therefore fixes the affirmative existence proposition of Jack’s complete Problem 9.4.",
+  "source_digest": "f8b12110708bedbe328718c21bd259399b89c254c1b1928dc9b8faaf8d0bdc09",
+  "target_id": "proposition"
+}
