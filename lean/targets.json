@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-012450-32F0-JackFiniteOttoCongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a finite semigroup $S$ for which Otto conjugacy $\\sim_o$ is a congruence and the quotient semigroup $S/{\\sim_o}$ fails left or right cancellation?",
+          "title": "Jack’s Problem 9.4 on cancellation in finite Otto conjugacy quotients",
+          "value": "Jack’s Example 6.1 shows that an infinite semigroup can have an Otto congruence with a noncancellative quotient. Problem 9.4 asks whether the same phenomenon occurs at finite order."
+        },
+        "zh": {
+          "statement": "是否存在有限半群 $S$，使得奥托共轭 $\\sim_o$ 是一个同余关系，而商半群 $S/{\\sim_o}$ 的左消去律或右消去律不成立？",
+          "title": "Jack 第 9.4 题：有限半群的奥托共轭商的消去律",
+          "value": "Jack 的例 6.1 给出了一个无限半群，其奥托共轭是同余，但所得商半群不满足消去律。第 9.4 题追问这种现象能否在有限阶出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Trevor Jack"
+        ],
+        "locator": "§9, Problem 9.4, p. 14. Trevor Jack, Answering Five Open Problems Involving Semigroup Conjugacy, arXiv:2411.16284v1 (2024).",
+        "path": "README.md",
+        "prior_credit": "Jack gives an infinite example in Example 6.1 and poses the finite existence question in Problem 9.4. TrureTuring’s D5.S3.FiniteGroups.FiniteOttoCongruence.result at revision 127a4c4469f9961df7d842b65d95551a569210a7 proves both cancellation laws whenever Otto conjugacy on a finite semigroup is a congruence.",
+        "revision": "eb4ad0694b9520073d56c5df8a958a931fd08f43",
+        "sha256": "f8b12110708bedbe328718c21bd259399b89c254c1b1928dc9b8faaf8d0bdc09"
+      },
+      "state": "preparing",
+      "target_digest": "a06f50fe84d0e6d6a8a1d38e9f21d3250bf160687308385fd0571e09cd1ffba5"
+    }
+  }
 }
