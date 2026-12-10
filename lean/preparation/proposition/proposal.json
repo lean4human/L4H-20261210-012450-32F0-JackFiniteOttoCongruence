@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a finite semigroup $S$ for which",
+      "id": "finite-semigroup",
+      "lean_fragment": "  ∃ (S : Type) (semigroup : Semigroup S),\n    Finite S ∧ @JackFiniteOtto.IsCongruence S semigroup ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a,b\\in S$, Otto conjugacy $a\\sim_o b$ holds if and only if there are $g,h\\in S$ with $ag=gb$ and $bh=ha$.",
+      "id": "otto-witnesses",
+      "lean_fragment": "def JackFiniteOtto.Otto {S : Type*} [Semigroup S] (a b : S) : Prop :=\n  ∃ g h : S, a * g = g * b ∧ b * h = h * a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This equivalence relation is a congruence if $a\\sim_o b$ and $c\\sim_o d$ imply $ac\\sim_o bd$ for all $a,b,c,d\\in S$.",
+      "id": "multiplication-congruence",
+      "lean_fragment": "def JackFiniteOtto.IsCongruence (S : Type*) [Semigroup S] : Prop :=\n  ∀ a b c d : S, JackFiniteOtto.Otto a b → JackFiniteOtto.Otto c d →\n    JackFiniteOtto.Otto (a * c) (b * d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Left cancellation in the quotient means $ab\\sim_o ac\\Longrightarrow b\\sim_o c$ for all $a,b,c\\in S$.",
+      "id": "left-cancellation",
+      "lean_fragment": "  (∀ a b c : S, JackFiniteOtto.Otto (a * b) (a * c) → JackFiniteOtto.Otto b c) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Right cancellation means $ba\\sim_o ca\\Longrightarrow b\\sim_o c$ for all $a,b,c\\in S$.",
+      "id": "right-cancellation",
+      "lean_fragment": "    (∀ a b c : S, JackFiniteOtto.Otto (b * a) (c * a) → JackFiniteOtto.Otto b c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a finite semigroup $S$ for which Otto conjugacy $\\sim_o$ is a congruence and the quotient semigroup $S/{\\sim_o}$ fails left or right cancellation?",
+      "id": "existence-with-failure",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (S : Type) (semigroup : Semigroup S),\n    Finite S ∧ @JackFiniteOtto.IsCongruence S semigroup ∧\n      ¬ @JackFiniteOtto.QuotientCancellative S semigroup",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb4ad0694b9520073d56c5df8a958a931fd08f43",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the existence question using the two Otto witnesses, multiplication compatibility and both representative cancellation laws.",
+      "credit": "Trevor Jack posed the finite problem and gave the infinite example. F. Otto introduced the relation. The pinned TrureTuring declaration supplies the formal negative answer.",
+      "motivation": "Jack’s infinite example has an Otto congruence with a noncancellative quotient. Problem 9.4 asks whether this can occur at finite order.",
+      "statement": "Is there a finite semigroup $S$ for which Otto conjugacy $\\sim_o$ is a congruence and the quotient semigroup $S/{\\sim_o}$ fails left or right cancellation?",
+      "title": "Jack’s Problem 9.4 on cancellation in finite Otto conjugacy quotients"
+    },
+    "zh": {
+      "contribution": "冻结目标以半群内的两个见证定义奥托共轭，在代表元上表达乘法相容性和左右消去律，并询问有限反例是否存在。",
+      "credit": "Trevor Jack 提出有限存在性问题并给出无限例。共轭关系的定义归于 F. Otto。固定版本的 TrureTuring 声明提供形式化否定答案。",
+      "motivation": "Jack 的例 6.1 给出奥托共轭为同余且商不满足消去律的无限半群。第 9.4 题问这种现象能否在有限阶出现。",
+      "statement": "是否存在有限半群 $S$，使得奥托共轭 $\\sim_o$ 是一个同余关系，而商半群 $S/{\\sim_o}$ 的左消去律或右消去律不成立？",
+      "title": "Jack 第 9.4 题：有限半群的奥托共轭商的消去律"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-012450-32F0-JackFiniteOttoCongruence",
+  "review_scope": {
+    "boundary_cases": "The empty carrier satisfies both universal cancellation laws. A singleton semigroup or a nonempty semigroup with an absorbing zero has a one-element Otto quotient.",
+    "correspondence": {
+      "conclusion": "At least one of the two universally quantified cancellation laws fails in the quotient.",
+      "correspondence": "Equality of Otto classes is the Otto relation on representatives. Under compatibility, the representative implications are exactly the quotient cancellation laws.",
+      "definitions": "The two witness equations come from the display in section 2. The four-variable compatibility law comes from the start of section 6.",
+      "hypotheses": "The witness is a finite associative semigroup with Otto conjugacy compatible with multiplication in both arguments.",
+      "reviewer": "site-review-HzjSXwQmar0Fp96D4u_0ivbipp45_gimXMZOJ8O0g60",
+      "scope": "The target covers the finite question in Jack’s arXiv v1. Example 6.1 gives the infinite context. The pinned TrureTuring declaration supplies the finite negative answer.",
+      "source_statement": "Jack’s Problem 9.4 asks whether a finite semigroup can have Otto conjugacy as a congruence and a noncancellative quotient."
+    },
+    "dependencies": "The target imports Mathlib and defines the predicates directly. The downstream disproof uses the separately pinned TrureTuring declaration.",
+    "domains": "The carrier is any finite type with an associative multiplication up to transport of structure. All arguments and witnesses belong to that carrier.",
+    "nonvacuity": "The finite and compatibility hypotheses hold for a singleton semigroup. Existence of a cancellation failure is a further mathematical requirement.",
+    "preparer": "site-publication-eb4ad0694b9520073d56c5df8a958a931fd08f43",
+    "reviewer": "site-review-HzjSXwQmar0Fp96D4u_0ivbipp45_gimXMZOJ8O0g60",
+    "source_sha256": "f8b12110708bedbe328718c21bd259399b89c254c1b1928dc9b8faaf8d0bdc09",
+    "target_digest": "a06f50fe84d0e6d6a8a1d38e9f21d3250bf160687308385fd0571e09cd1ffba5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Trevor Jack"
+    ],
+    "locator": "§9, Problem 9.4, p. 14. Trevor Jack, Answering Five Open Problems Involving Semigroup Conjugacy, arXiv:2411.16284v1 (2024).",
+    "path": "README.md",
+    "prior_credit": "Jack gives an infinite example in Example 6.1 and poses the finite existence question in Problem 9.4. TrureTuring’s D5.S3.FiniteGroups.FiniteOttoCongruence.result at revision 127a4c4469f9961df7d842b65d95551a569210a7 proves both cancellation laws whenever Otto conjugacy on a finite semigroup is a congruence.",
+    "revision": "eb4ad0694b9520073d56c5df8a958a931fd08f43",
+    "sha256": "f8b12110708bedbe328718c21bd259399b89c254c1b1928dc9b8faaf8d0bdc09"
+  },
+  "source_digest": "f8b12110708bedbe328718c21bd259399b89c254c1b1928dc9b8faaf8d0bdc09",
+  "sources": {
+    "README.md": {
+      "sha256": "f8b12110708bedbe328718c21bd259399b89c254c1b1928dc9b8faaf8d0bdc09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Otto conjugacy with both witnesses in the semigroup. -/\ndef JackFiniteOtto.Otto {S : Type*} [Semigroup S] (a b : S) : Prop :=\n  ∃ g h : S, a * g = g * b ∧ b * h = h * a\n\n/-- Multiplication compatibility of Otto conjugacy. -/\ndef JackFiniteOtto.IsCongruence (S : Type*) [Semigroup S] : Prop :=\n  ∀ a b c d : S, JackFiniteOtto.Otto a b → JackFiniteOtto.Otto c d →\n    JackFiniteOtto.Otto (a * c) (b * d)\n\n/-- Left and right cancellation for the quotient, expressed on representatives. -/\ndef JackFiniteOtto.QuotientCancellative (S : Type*) [Semigroup S] : Prop :=\n  (∀ a b c : S, JackFiniteOtto.Otto (a * b) (a * c) → JackFiniteOtto.Otto b c) ∧\n    (∀ a b c : S, JackFiniteOtto.Otto (b * a) (c * a) → JackFiniteOtto.Otto b c)\n\n/-- Jack's Problem 9.4 asks for a finite semigroup with this failure. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (S : Type) (semigroup : Semigroup S),\n    Finite S ∧ @JackFiniteOtto.IsCongruence S semigroup ∧\n      ¬ @JackFiniteOtto.QuotientCancellative S semigroup\n",
+    "state": "preparing",
+    "target_digest": "a06f50fe84d0e6d6a8a1d38e9f21d3250bf160687308385fd0571e09cd1ffba5"
+  },
+  "target_id": "proposition"
+}
